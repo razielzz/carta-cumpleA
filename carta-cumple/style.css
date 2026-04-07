@@ -1,0 +1,161 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8bbd0 0%, #ffe0f0 100%);
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    /* Usamos min-height para que en móvil no se corte el fondo */
+    min-height: 100dvh; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    box-sizing: border-box;
+    overflow-x: hidden; /* Evita scroll horizontal por elementos flotantes */
+    position: relative;
+}
+
+/* Contenedor del mensaje principal (carta) */
+.mensaje {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    padding: clamp(1rem, 5vw, 2.5rem); /* Padding fluido */
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 3px solid #ff99cc;
+    text-align: center;
+    color: #333;
+    z-index: 20;
+}
+
+/* Títulos y textos fluidos con clamp() */
+.mensaje h1 {
+    color: #ff3399;
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+    margin-bottom: 1rem;
+}
+
+.mensaje p {
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+    line-height: 1.6;
+    white-space: pre-line;
+    text-align: left;
+}
+
+.mensaje .firma {
+    margin-top: 1.5rem;
+    font-weight: bold;
+    color: #0099ff;
+    font-size: clamp(1.1rem, 5vw, 1.3rem);
+}
+
+/* Contenedor del video */
+.video-corner {
+    width: clamp(300px, 40vw, 560px);
+    aspect-ratio: 16 / 9; /* Mantiene la proporción siempre */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    border: 4px solid #ff99cc;
+    background: #000;
+    z-index: 30;
+}
+
+#youtube-player {
+    width: 100%;
+    height: 100%;
+}
+
+/* Imagen fija (Ellie) */
+.fixed-cat {
+    position: fixed; /* Cambiado a fixed para que no se mueva al scrollear */
+    bottom: 2vh;
+    right: 2vw;
+    width: clamp(60px, 15vw, 120px);
+    height: clamp(60px, 15vw, 120px);
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+    z-index: 40;
+}
+
+/* Gif en movimiento */
+
+.moving-cat {
+    position: absolute;
+    width: clamp(50px, 12vw, 100px);
+    height: clamp(50px, 12vw, 100px);
+    border-radius: 50%;
+    z-index: 25;
+    /* "cubic-bezier" hace que el movimiento empiece y termine suave */
+    transition: all 4s cubic-bezier(0.45, 0.05, 0.55, 0.95); 
+    pointer-events: none;
+}
+
+
+/* .moving-cat {
+    position: absolute;
+    width: clamp(50px, 12vw, 100px);
+    height: clamp(50px, 12vw, 100px);
+    border-radius: 50%;
+    z-index: 25;
+    /* Esto es lo que da la suavidad: */
+    /* transition: all 4s ease-in-out; 
+    pointer-events: none; */
+/* } */ 
+
+/* Emojis flotantes */
+.heart {
+    position: absolute;
+    color: rgba(255, 100, 150, 0.4);
+    font-size: clamp(1rem, 5vw, 2rem); /* Escalan con la pantalla */
+    user-select: none;
+    z-index: 5;
+    animation: float 6s infinite ease-in-out;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 850px) {
+    body {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .video-corner {
+        width: 95%; /* Casi todo el ancho en móvil */
+        margin-top: 1rem;
+    }
+
+    .mensaje {
+        margin-top: 2rem;
+        width: 95%;
+    }
+}
+
+/* ===== SCROLLBAR SUTIL Y BIEN UBICADA ===== */
+.mensaje::-webkit-scrollbar {
+    width: 8px; 
+}
+
+.mensaje::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.mensaje::-webkit-scrollbar-thumb {
+    background-color: #ffffff; 
+    border-radius: 10px;
+    /* Esto crea un espacio para que no toque el borde de la caja */
+    border: 2px solid rgba(255, 255, 255, 0); 
+    background-clip: padding-box;
+}
+
+.mensaje::-webkit-scrollbar-thumb:hover {
+    background-color: #ffcce0;
+}
